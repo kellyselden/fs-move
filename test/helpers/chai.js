@@ -1,7 +1,6 @@
-'use strict';
+import { use } from 'chai';
+import chaiAsPromised from 'chai-as-promised';
 
-const chai = require('chai');
+use(chaiAsPromised);
 
-chai.use(require('chai-as-promised'));
-
-module.exports = chai;
+export * from 'chai';

@@ -5,7 +5,7 @@
 Move directory with options
 
 ```js
-const move = require('fs-move');
+import move from 'fs-move';
 
 (async () => {
   await move(src, dest, {

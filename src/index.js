@@ -1,10 +1,10 @@
-'use strict';
+import fs from 'node:fs/promises';
+import path from 'node:path';
+import { promisify } from 'node:util';
+import { rimraf } from 'rimraf';
+import _cpr from 'cpr';
 
-const fs = require('fs').promises;
-const path = require('path');
-const { promisify } = require('util');
-const { rimraf } = require('rimraf');
-const cpr = promisify(require('cpr'));
+const cpr = promisify(_cpr);
 
 async function move(src, dest, options = {}, callback) {
   if (typeof options === 'function') {
@@ -92,4 +92,4 @@ async function move(src, dest, options = {}, callback) {
   }
 }
 
-module.exports = move;
+export default move;
