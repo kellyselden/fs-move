@@ -2,14 +2,14 @@
 
 const { describe } = require('./helpers/mocha');
 const { expect } = require('./helpers/chai');
-const fs = require('fs');
+const fs = require('fs').promises;
 const path = require('path');
 const { promisify } = require('util');
 const tmpDir = promisify(require('tmp').dir);
-const rmdir = promisify(fs.rmdir);
-const writeFile = promisify(fs.writeFile);
-const _symlink = promisify(fs.symlink);
-const unlink = promisify(fs.unlink);
+const rmdir = fs.rmdir;
+const writeFile = fs.writeFile;
+const _symlink = fs.symlink;
+const unlink = fs.unlink;
 const fixturify = require('fixturify');
 const sinon = require('sinon');
 const fixtures = require('./fixtures');
@@ -221,7 +221,7 @@ describe(function() {
               {
                 name: 'broken rename',
                 beforeTest() {
-                  sinon.stub(fs, 'rename').callsArgWith(2, { code: 'EXDEV' });
+                  sinon.stub(fs, 'rename').rejects({ code: 'EXDEV' });
 
                   return Promise.resolve();
                 },

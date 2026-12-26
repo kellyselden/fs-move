@@ -1,13 +1,13 @@
 'use strict';
 
-const fs = require('fs');
+const fs = require('fs').promises;
 const path = require('path');
 const { promisify } = require('util');
 const { rimraf } = require('rimraf');
 const cpr = promisify(require('cpr'));
-const lstat = promisify(fs.lstat);
-const readdir = promisify(fs.readdir);
-const rmdir = promisify(fs.rmdir);
+const lstat = fs.lstat;
+const readdir = fs.readdir;
+const rmdir = fs.rmdir;
 
 async function move(src, dest, options = {}, callback) {
   if (typeof options === 'function') {
@@ -53,7 +53,7 @@ async function move(src, dest, options = {}, callback) {
 
     if (!destStats) {
       try {
-        await promisify(fs.rename)(src, dest);
+        await fs.rename(src, dest);
       } catch (err) {
         if (err.code === 'EXDEV') {
           await cpr(src, dest);
