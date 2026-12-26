@@ -1,15 +1,15 @@
-'use strict';
+import { describe, beforeEach, afterEach } from './helpers/mocha.js';
+import { expect } from './helpers/chai.js';
+import fs from 'node:fs/promises';
+import path from 'node:path';
+import { promisify } from 'node:util';
+import _tmpDir from 'tmp';
+import fixturify from 'fixturify';
+import sinon from 'sinon';
+import fixtures from './fixtures.json' with { type: 'json' };
+import move from '../src/index.js';
 
-const { describe } = require('./helpers/mocha');
-const { expect } = require('./helpers/chai');
-const fs = require('fs').promises;
-const path = require('path');
-const { promisify } = require('util');
-const tmpDir = promisify(require('tmp').dir);
-const fixturify = require('fixturify');
-const sinon = require('sinon');
-const fixtures = require('./fixtures');
-const move = require('../src');
+const tmpDir = promisify(_tmpDir.dir);
 
 async function fixturifyWrite(src, dest) {
   if (src) {
