@@ -6,10 +6,6 @@ const fs = require('fs').promises;
 const path = require('path');
 const { promisify } = require('util');
 const tmpDir = promisify(require('tmp').dir);
-const rmdir = fs.rmdir;
-const writeFile = fs.writeFile;
-const _symlink = fs.symlink;
-const unlink = fs.unlink;
 const fixturify = require('fixturify');
 const sinon = require('sinon');
 const fixtures = require('./fixtures');
@@ -19,21 +15,21 @@ async function fixturifyWrite(src, dest) {
   if (src) {
     fixturify.writeSync(dest, src);
   } else {
-    await rmdir(dest);
+    await fs.rmdir(dest);
   }
 }
 
 async function symlink(dir) {
-  await writeFile(path.join(dir, 'symlink-src.txt'), '');
+  await fs.writeFile(path.join(dir, 'symlink-src.txt'), '');
 
-  await _symlink(
+  await fs.symlink(
     path.normalize('./symlink-src.txt'),
     path.join(dir, 'symlink-dest.txt'),
   );
 }
 
 async function breakSymlink(dir) {
-  await unlink(path.join(dir, 'symlink-src.txt'));
+  await fs.unlink(path.join(dir, 'symlink-src.txt'));
 }
 
 async function fixturifyRead(dir) {

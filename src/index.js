@@ -5,9 +5,6 @@ const path = require('path');
 const { promisify } = require('util');
 const { rimraf } = require('rimraf');
 const cpr = promisify(require('cpr'));
-const lstat = fs.lstat;
-const readdir = fs.readdir;
-const rmdir = fs.rmdir;
 
 async function move(src, dest, options = {}, callback) {
   if (typeof options === 'function') {
@@ -30,14 +27,14 @@ async function move(src, dest, options = {}, callback) {
     let destStats;
 
     try {
-      destStats = await lstat(dest);
+      destStats = await fs.lstat(dest);
     } catch {}
 
     if (destStats && !overwrite && !merge) {
       throw new Error('Destination directory already exists');
     }
 
-    let srcStats = await lstat(src);
+    let srcStats = await fs.lstat(src);
 
     let areBothDirs = destStats && srcStats.isDirectory() && destStats.isDirectory();
 
@@ -64,7 +61,7 @@ async function move(src, dest, options = {}, callback) {
     }
 
     if (merge && areBothDirs) {
-      for (let file of await readdir(src)) {
+      for (let file of await fs.readdir(src)) {
         await move(
           path.join(src, file),
           path.join(dest, file),
@@ -79,7 +76,7 @@ async function move(src, dest, options = {}, callback) {
       await rimraf(src);
     } else {
       try {
-        await rmdir(src);
+        await fs.rmdir(src);
       } catch {}
     }
 
