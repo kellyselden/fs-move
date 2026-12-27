@@ -35,7 +35,7 @@
   "devDependencies": {
     "@kellyselden/eslint-config": "^4.0.0",
     "@kellyselden/node-template": "8.0.0",
-    "chai": "^5.3.3",
+    "chai": "^6.0.0",
     "chai-as-promised": "^8.0.0",
     "eslint": "^9.34.0",
     "fixturify": "^3.0.0",
