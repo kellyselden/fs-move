@@ -42,7 +42,7 @@
     "mocha": "^11.7.1",
     "mocha-helpers": "^12.1.0",
     "sinon": "^22.0.0",
-    "standard-node-template": "8.1.0",
+    "standard-node-template": "9.0.0",
     "tmp": "0.2.7"
   },
   "engines": {
